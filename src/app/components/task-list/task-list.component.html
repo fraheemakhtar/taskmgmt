@@ -1,0 +1,52 @@
+<div class="list-container">
+  <div class="list-header">
+    <h3>{{ list.title }}</h3>
+    <div class="list-actions">
+      <button class="menu-button" (click)="toggleMenu()">⋯</button>
+      <div class="menu-dropdown" *ngIf="showMenu" (click)="$event.stopPropagation()">
+        <button (click)="onDeleteList(); showMenu = false">Delete List</button>
+      </div>
+    </div>
+  </div>
+
+  <div 
+    class="tasks-container"
+    cdkDropList
+    [cdkDropListData]="tasks"
+    [cdkDropListConnectedTo]="connectedLists"
+    (cdkDropListDropped)="onTaskDrop($event)">
+    
+    <app-task-card
+      *ngFor="let task of tasks"
+      [task]="task"
+      (deleteTask)="onDeleteTask($event)"
+      cdkDrag
+      [cdkDragData]="task.id">
+    </app-task-card>
+
+    <div class="cdk-drag-placeholder" *cdkDragPlaceholder></div>
+  </div>
+
+  <div class="list-footer">
+    <button 
+      *ngIf="!showAddCard" 
+      class="add-card-button" 
+      (click)="showAddCard = true">
+      <span class="plus-icon">+</span>
+      <span>Add a card</span>
+    </button>
+
+    <div *ngIf="showAddCard" class="add-card-form">
+      <textarea 
+        [(ngModel)]="newTaskTitle"
+        placeholder="Enter a title for this card..."
+        (keyup.enter)="addTask()"
+        (keyup.escape)="cancelAddTask()"
+        rows="3"></textarea>
+      <div class="form-actions">
+        <button class="btn-primary" (click)="addTask()">Add Card</button>
+        <button class="btn-secondary" (click)="cancelAddTask()">✕</button>
+      </div>
+    </div>
+  </div>
+</div>

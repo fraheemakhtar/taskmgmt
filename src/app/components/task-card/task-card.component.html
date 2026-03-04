@@ -1,0 +1,56 @@
+<div class="task-card" [class.editing]="isEditing" (click)="toggleDetails()">
+  <div *ngIf="!isEditing" class="card-content">
+    <div class="card-header">
+      <div class="card-labels">
+        <span class="priority-badge" [ngClass]="getPriorityClass()">
+          {{ task.priority }}
+        </span>
+      </div>
+      <button class="menu-button" (click)="toggleMenu($event)">⋯</button>
+    </div>
+
+    <h4 class="card-title">{{ task.title }}</h4>
+    
+    <div class="card-meta" *ngIf="showDetails || task.description">
+      <p class="card-description" *ngIf="task.description">{{ task.description }}</p>
+      
+      <div class="card-tags" *ngIf="task.tags && task.tags.length > 0">
+        <span class="tag" *ngFor="let tag of task.tags">{{ tag }}</span>
+      </div>
+      
+      <div class="card-footer">
+        <span class="due-date" *ngIf="task.dueDate">
+          📅 {{ formatDate(task.dueDate) }}
+        </span>
+      </div>
+    </div>
+
+    <div class="menu-dropdown" *ngIf="showMenu" (click)="$event.stopPropagation()">
+      <button (click)="startEdit()">Edit</button>
+      <button (click)="changePriority('low', $event)">Low Priority</button>
+      <button (click)="changePriority('medium', $event)">Medium Priority</button>
+      <button (click)="changePriority('high', $event)">High Priority</button>
+      <button class="delete" (click)="onDelete($event)">Delete</button>
+    </div>
+  </div>
+
+  <div *ngIf="isEditing" class="edit-form" (click)="$event.stopPropagation()">
+    <input 
+      type="text" 
+      [(ngModel)]="editedTitle"
+      placeholder="Card title"
+      (keyup.enter)="saveEdit()"
+      (keyup.escape)="cancelEdit()"
+      #editTitle>
+    
+    <textarea 
+      [(ngModel)]="editedDescription"
+      placeholder="Description (optional)"
+      rows="3"></textarea>
+    
+    <div class="form-actions">
+      <button class="btn-primary" (click)="saveEdit()">Save</button>
+      <button class="btn-secondary" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+</div>

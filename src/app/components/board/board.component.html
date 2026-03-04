@@ -1,0 +1,56 @@
+<div class="board-container">
+  <div class="board-header" *ngIf="board">
+    <h1>{{ board.title }}</h1>
+    <p class="board-description">{{ board.description }}</p>
+  </div>
+
+  <div 
+    class="lists-container" 
+    cdkDropList 
+    cdkDropListOrientation="horizontal"
+    [cdkDropListData]="lists"
+    (cdkDropListDropped)="onListDrop($event)">
+    
+    <div 
+      *ngFor="let list of lists" 
+      class="list-wrapper"
+      cdkDrag>
+      <div class="drag-handle" cdkDragHandle>
+        <svg width="16" height="16" viewBox="0 0 16 16">
+          <circle cx="4" cy="4" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="8" r="1.5" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.5" fill="currentColor"/>
+          <circle cx="12" cy="4" r="1.5" fill="currentColor"/>
+          <circle cx="12" cy="8" r="1.5" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <app-task-list 
+        [list]="list" 
+        [connectedLists]="getListIds()"
+        (deleteList)="deleteList($event)">
+      </app-task-list>
+    </div>
+
+    <div class="add-list-wrapper">
+      <div *ngIf="!showAddList" class="add-list-button" (click)="showAddList = true">
+        <span class="plus-icon">+</span>
+        <span>Add another list</span>
+      </div>
+      
+      <div *ngIf="showAddList" class="add-list-form">
+        <input 
+          type="text" 
+          [(ngModel)]="newListTitle"
+          placeholder="Enter list title..."
+          (keyup.enter)="addList()"
+          (keyup.escape)="cancelAddList()"
+          #listInput>
+        <div class="form-actions">
+          <button class="btn-primary" (click)="addList()">Add List</button>
+          <button class="btn-secondary" (click)="cancelAddList()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
